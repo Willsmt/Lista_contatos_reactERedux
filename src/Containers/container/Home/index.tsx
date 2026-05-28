@@ -16,18 +16,20 @@ import {
 } from '../../../store/reducers/contacts'
 import Contact from '../../../models/Contact'
 
-// Criamos uma tipagem para o formulário (sem o ID obrigatório) para alinhar com o ContactForm
+// Mantemos a tipagem alinhada com as propriedades tratadas no ContactForm
 type FormData = Omit<Contact, 'id'> & { id?: number }
 
 const Home = () => {
   const dispatch = useDispatch<AppDispatch>()
 
+  // Puxa a lista mapeada de dentro de 'items'
   const contacts = useSelector((state: RootReducer) => state.contacts.items)
 
   const [search, setSearch] = useState('')
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingContact, setEditingContact] = useState<Contact | null>(null)
 
+  // Filtro performático usando useMemo
   const filteredContacts = useMemo(() => {
     const term = search.toLowerCase()
 
@@ -40,14 +42,27 @@ const Home = () => {
     })
   }, [contacts, search])
 
-  // Ajustado para receber os dados do formulário (que podem não ter ID se for novo)
+  // Lógica de salvamento limpa e sem gambiarras de tipo
   const handleSave = (data: FormData) => {
     if (editingContact) {
-      // Se estamos editando, garantimos que o ID original seja mantido
-      dispatch(editContact({ ...data, id: editingContact.id } as Contact))
+      // Edição: Mantém o ID original do contato selecionado
+      dispatch(
+        editContact({
+          id: editingContact.id,
+          name: data.name,
+          email: data.email,
+          phone: data.phone
+        })
+      )
     } else {
-      // Se é um novo contato, geramos um ID único (ex: timestamp)
-      dispatch(addContact({ ...data, id: Date.now() } as Contact))
+      // Criação: Passa os dados limpos, deixando a geração do ID por conta do Reducer
+      dispatch(
+        addContact({
+          name: data.name,
+          email: data.email,
+          phone: data.phone
+        })
+      )
     }
 
     setIsModalOpen(false)
@@ -66,7 +81,6 @@ const Home = () => {
   return (
     <S.Container>
       <S.HeaderWrapper>
-        {/* CORREÇÃO 1: Mudado de onNewContact para onAdd */}
         <Header onAdd={() => setIsModalOpen(true)} />
       </S.HeaderWrapper>
 
@@ -82,13 +96,16 @@ const Home = () => {
                 <ContactCard
                   key={contact.id}
                   contact={contact}
-                  // CORREÇÃO 2 & 3: Chamando as funções com os parâmetros que elas precisam
                   onEdit={() => handleEdit(contact)}
                   onDelete={() => handleDelete(contact.id)}
                 />
               ))
             ) : (
-              <S.EmptyState>Nenhum contato encontrado</S.EmptyState>
+              <S.EmptyState>
+                {search
+                  ? 'Nenhum resultado encontrado para a busca'
+                  : 'Nenhum contato encontrado'}
+              </S.EmptyState>
             )}
           </S.List>
         </S.Content>
@@ -96,11 +113,10 @@ const Home = () => {
 
       {isModalOpen && (
         <ContactForm
-          title={editingContact ? 'Editar Contato' : 'Novo Contato'} // Corrigido para editingContact
-          contact={editingContact} // Corrigido para editingContact
-          onSave={handleSave} // Corrigido para handleSave
+          title={editingContact ? 'Editar Contato' : 'Novo Contato'}
+          contact={editingContact}
+          onSave={handleSave}
           onClose={() => {
-            // Corrigido para fechar limpando os estados
             setIsModalOpen(false)
             setEditingContact(null)
           }}

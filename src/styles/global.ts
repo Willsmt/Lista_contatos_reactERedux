@@ -5,21 +5,19 @@ const GlobalStyles = createGlobalStyle`
   *::before,
   *::after {
     box-sizing: border-box;
-
     margin: 0;
     padding: 0;
   }
 
   body {
     font-family: 'DM Sans', sans-serif;
-
     background: ${({ theme }) => theme.colors.paper};
-
     color: ${({ theme }) => theme.colors.ink};
-
     min-height: 100vh;
-
     -webkit-font-smoothing: antialiased;
+
+    /* Movemos a transição de background e cor para o body de forma leve */
+    transition: background 0.15s, color 0.15s;
   }
 
   #root {
@@ -34,9 +32,7 @@ const GlobalStyles = createGlobalStyle`
 
   button {
     cursor: pointer;
-
     border: none;
-
     background: transparent;
   }
 
@@ -47,18 +43,15 @@ const GlobalStyles = createGlobalStyle`
 
   a {
     text-decoration: none;
-
     color: inherit;
   }
 
   img {
     max-width: 100%;
-
     display: block;
   }
 
   /* Scrollbar */
-
   ::-webkit-scrollbar {
     width: 6px;
   }
@@ -69,18 +62,7 @@ const GlobalStyles = createGlobalStyle`
 
   ::-webkit-scrollbar-thumb {
     background: ${({ theme }) => theme.colors.border};
-
     border-radius: 3px;
-  }
-
-  * {
-    transition:
-      background 0.15s,
-      border-color 0.15s,
-      color 0.15s,
-      box-shadow 0.15s,
-      opacity 0.15s,
-      transform 0.15s;
   }
 `
 

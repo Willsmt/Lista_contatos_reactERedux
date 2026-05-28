@@ -1,4 +1,4 @@
-import { Container } from './styles'
+import * as S from './styles'
 
 type Props = {
   name: string
@@ -15,19 +15,22 @@ const Avatar = ({ name, size = 44 }: Props) => {
     '#7c6f4a'
   ]
 
-  const idx = name.charCodeAt(0) % colors.length
+  const idx = name ? name.charCodeAt(0) % colors.length : 0
 
+  // Fallback caso venha um nome vazio por erro da API/input
   const initials = name
-    .split(' ')
-    .slice(0, 2)
-    .map((word) => word[0])
-    .join('')
-    .toUpperCase()
+    ? name
+        .split(' ')
+        .slice(0, 2)
+        .map((word) => word[0])
+        .join('')
+        .toUpperCase()
+    : '??'
 
   return (
-    <Container size={size} background={colors[idx]}>
+    <S.Container size={size} background={colors[idx]}>
       {initials}
-    </Container>
+    </S.Container>
   )
 }
 
