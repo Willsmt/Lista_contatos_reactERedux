@@ -1,27 +1,21 @@
-import { useSelector } from 'react-redux'
+import { Provider } from 'react-redux'
+import { ThemeProvider } from 'styled-components'
 
-import Home from './Containers/container/Home'
-import { RootReducer } from './store'
 import GlobalStyles from './styles/global'
+import Home from './Containers/container/Home'
+import store from './store'
+import theme from './styles/theme'
 
 function App() {
-  // Pegamos a array de contatos correta de dentro de '.items'
-  const contacts = useSelector((state: RootReducer) => state.contacts.items)
-
   return (
-    <>
-      {/* Injeta os estilos globais e resets do CSS */}
-      <GlobalStyles />
+    <Provider store={store}>
+      <ThemeProvider theme={theme}>
+        <GlobalStyles />
 
-      {/* Renderiza a tela principal com a busca, lista e modais */}
-      <Home />
-
-      {/* Rodapé dinâmico usando o comprimento da array do Redux */}
-      <div style={{ textAlign: 'center', padding: '16px', color: '#8a8478' }}>
-        Total de contatos na agenda:{' '}
-        <strong>{contacts ? contacts.length : 0}</strong>
-      </div>
-    </>
+        {/* Agora a Home é a dona absoluta do conteúdo da tela */}
+        <Home />
+      </ThemeProvider>
+    </Provider>
   )
 }
 

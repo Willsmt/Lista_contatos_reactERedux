@@ -4,7 +4,7 @@ export const Container = styled.header`
   max-width: 720px;
   margin: 0 auto;
   width: 100%;
-  height: 80px;
+  height: 80px; /* Altura padrão original */
   padding: 0 20px;
   display: flex;
   align-items: center;
@@ -15,7 +15,7 @@ export const Title = styled.h1`
   font-family: 'Syne', sans-serif;
   font-weight: 800;
   font-size: 22px;
-  color: #ffffff; /* Texto branco no topo escuro */
+  color: #ffffff;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -24,8 +24,7 @@ export const Title = styled.h1`
 export const AddButton = styled.button`
   padding: 10px 20px;
   border-radius: 8px;
-  background-color: ${({ theme }) =>
-    theme.colors.accent}; /* Laranja terracota */
+  background-color: ${({ theme }) => theme.colors.accent};
   font-family: 'DM Sans', sans-serif;
   font-weight: 700;
   font-size: 14px;

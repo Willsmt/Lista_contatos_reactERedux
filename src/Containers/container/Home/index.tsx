@@ -28,7 +28,6 @@ const Home = () => {
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingContact, setEditingContact] = useState<Contact | null>(null)
 
-  // ESTADOS ADICIONADOS: Para controle do fluxo de exclusão de segurança
   const [isConfirmOpen, setIsConfirmOpen] = useState(false)
   const [contactToDelete, setContactToDelete] = useState<Contact | null>(null)
 
@@ -71,13 +70,11 @@ const Home = () => {
     setIsFormOpen(true)
   }
 
-  // Intercepta a deleção direta e abre o modal de confirmação primeiro
   const handleOpenConfirm = (contact: Contact) => {
     setContactToDelete(contact)
     setIsConfirmOpen(true)
   }
 
-  // Executa a remoção real após o "Sim" no modal
   const handleConfirmDelete = () => {
     if (contactToDelete) {
       dispatch(removeContact(contactToDelete.id))
@@ -88,38 +85,66 @@ const Home = () => {
 
   return (
     <S.Container>
-      <S.HeaderWrapper>
-        <Header onAdd={() => setIsFormOpen(true)} />
-      </S.HeaderWrapper>
+      {/* CAIXA COMPACTA DA AGENDA CENTRALIZADA */}
+      <S.PageBox>
+        <S.HeaderWrapper>
+          <Header onAdd={() => setIsFormOpen(true)} />
+        </S.HeaderWrapper>
 
-      <S.Main>
-        <S.Content>
-          <S.SearchSection>
-            <SearchBar value={search} onChange={setSearch} />
-          </S.SearchSection>
+        <S.Main>
+          <S.Content>
+            {/* O DO TOPO VOLTOU PARA O LUGAR CORRETO */}
+            <S.PageTitle>Lista de Contatos</S.PageTitle>
+            <S.CounterText>
+              {filteredContacts.length}{' '}
+              {filteredContacts.length === 1
+                ? 'contato salvo'
+                : 'contatos salvos'}
+            </S.CounterText>
 
-          <S.List>
-            {filteredContacts.length > 0 ? (
-              filteredContacts.map((contact) => (
-                <ContactCard
-                  key={contact.id}
-                  contact={contact}
-                  onEdit={() => handleEdit(contact)}
-                  onDelete={() => handleOpenConfirm(contact)} // Atualizado aqui
-                />
-              ))
-            ) : (
-              <S.EmptyState>
-                {search
-                  ? 'Nenhum resultado encontrado para a busca'
-                  : 'Nenhum contato encontrado'}
-              </S.EmptyState>
-            )}
-          </S.List>
-        </S.Content>
-      </S.Main>
+            <S.SearchSection>
+              <SearchBar value={search} onChange={setSearch} />
+            </S.SearchSection>
 
-      {/* MODAL 1: Formulário de Adição / Edição */}
+            <S.List>
+              {/* Caso existam contatos na agenda (independente de busca) */}
+              {contacts.length > 0 ? (
+                search && filteredContacts.length === 0 ? (
+                  // Se ele buscou algo e não achou nada
+                  <S.EmptyState>
+                    Nenhum resultado encontrado para a busca
+                  </S.EmptyState>
+                ) : (
+                  // Se achou, renderiza os cards normalmente
+                  filteredContacts.map((contact) => (
+                    <ContactCard
+                      key={contact.id}
+                      contact={contact}
+                      onEdit={() => handleEdit(contact)}
+                      onDelete={() => handleOpenConfirm(contact)}
+                    />
+                  ))
+                )
+              ) : (
+                // Se a agenda estiver 100% vazia (Sem nenhum contato mesmo)
+                <S.EmptyState>
+                  {/* Insira seu ícone de usuários aqui se tiver, ex: <Users size={48} /> */}
+                  <p>
+                    <strong>Nenhum contato ainda</strong>
+                  </p>
+                  <span>
+                    Adicione seu primeiro contato clicando no botão acima.
+                  </span>
+                </S.EmptyState>
+              )}
+            </S.List>
+
+            {/* O DO RODAPÉ FOI APAGADO DAQUI DEFINITIVAMENTE */}
+          </S.Content>
+        </S.Main>
+      </S.PageBox>
+
+      {/* MODAL 1: Formulário */}
       {isFormOpen && (
         <Modal
           open={isFormOpen}
@@ -140,7 +165,7 @@ const Home = () => {
         </Modal>
       )}
 
-      {/* MODAL 2: Caixa de Diálogo de Confirmação de Deleção */}
+      {/* MODAL 2: Confirmação */}
       {isConfirmOpen && contactToDelete && (
         <Modal
           open={isConfirmOpen}

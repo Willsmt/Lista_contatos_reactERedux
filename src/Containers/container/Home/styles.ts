@@ -2,23 +2,32 @@ import styled from 'styled-components'
 
 export const Container = styled.div`
   min-height: 100vh;
-  background-color: ${({ theme }) => theme.colors.paper};
+  background-color: #f5f3ee; /* O fundo creme suave da primeira imagem */
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
 `
 
-// Wrapper do cabeçalho superior escuro
+export const PageBox = styled.div`
+  width: 100%;
+  max-width: 540px; /* Um pouco mais largo para dar o respiro perfeito dos cards */
+  background-color: #fbfaf8; /* Fundo interno limpo */
+  border-radius: 16px; /* Curvatura suave idêntica à foto */
+  box-shadow: 0 4px 24px rgba(15, 14, 19, 0.05);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+`
+
 export const HeaderWrapper = styled.div`
   background-color: ${({ theme }) => theme.colors.ink};
   width: 100%;
 `
 
 export const Main = styled.main`
-  flex: 1;
   width: 100%;
-  max-width: 720px; /* Largura ideal baseada no protótipo */
-  margin: 0 auto;
-  padding: 40px 20px;
+  padding: 40px 32px;
 `
 
 export const Content = styled.div`
@@ -26,19 +35,19 @@ export const Content = styled.div`
   flex-direction: column;
 `
 
-// Título principal "Lista de Contatos" dentro da Home
 export const PageTitle = styled.h2`
-  font-family: 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: 36px;
+  font-family: 'DM Sans', sans-serif; /* Mudado para DM Sans para ficar reto e limpo */
+  font-weight: 700;
+  font-size: 32px;
   color: ${({ theme }) => theme.colors.ink};
-  margin-bottom: 4px;
+  letter-spacing: -0.5px;
 `
 
 export const CounterText = styled.p`
   font-family: 'DM Sans', sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   color: ${({ theme }) => theme.colors.muted};
+  margin-top: 4px;
   margin-bottom: 24px;
 `
 
@@ -49,23 +58,22 @@ export const SearchSection = styled.div`
 export const List = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 14px; /* Espaçamento idêntico entre os cards */
+  gap: 16px;
 `
 
 export const EmptyState = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   text-align: center;
-  padding: 60px 20px;
-  color: ${({ theme }) => theme.colors.muted};
+  padding: 40px 20px;
+  color: #7a7672;
   font-family: 'DM Sans', sans-serif;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 14px;
 
-  svg {
-    margin-bottom: 16px;
-    opacity: 0.4;
+  p {
+    font-size: 16px;
+    margin: 8px 0 4px;
+    color: #0f0e13;
   }
 `

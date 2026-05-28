@@ -100,3 +100,23 @@ export const ActionButton = styled.button<ActionButtonProps>`
       variant === 'edit' ? '#e9f0ee' : '#fbece7'};
   }
 `
+// Adicione ou atualize esse export dentro do styles.ts do seu ContactCard
+export const AvatarWrapper = styled.div`
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: #c8502a; /* Laranja terracota padrão */
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+
+  /* Estilização dinâmica para alternar cores se você quiser aproximar da imagem */
+  &:nth-child(odd) {
+    background-color: #3a6351; /* Ex: Verde para o segundo card */
+  }
+`
