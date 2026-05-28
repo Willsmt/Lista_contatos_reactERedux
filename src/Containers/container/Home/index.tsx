@@ -85,7 +85,6 @@ const Home = () => {
 
   return (
     <S.Container>
-      {/* CAIXA COMPACTA DA AGENDA CENTRALIZADA */}
       <S.PageBox>
         <S.HeaderWrapper>
           <Header onAdd={() => setIsFormOpen(true)} />
@@ -93,7 +92,6 @@ const Home = () => {
 
         <S.Main>
           <S.Content>
-            {/* O DO TOPO VOLTOU PARA O LUGAR CORRETO */}
             <S.PageTitle>Lista de Contatos</S.PageTitle>
             <S.CounterText>
               {filteredContacts.length}{' '}
@@ -107,15 +105,12 @@ const Home = () => {
             </S.SearchSection>
 
             <S.List>
-              {/* Caso existam contatos na agenda (independente de busca) */}
               {contacts.length > 0 ? (
                 search && filteredContacts.length === 0 ? (
-                  // Se ele buscou algo e não achou nada
                   <S.EmptyState>
                     Nenhum resultado encontrado para a busca
                   </S.EmptyState>
                 ) : (
-                  // Se achou, renderiza os cards normalmente
                   filteredContacts.map((contact) => (
                     <ContactCard
                       key={contact.id}
@@ -126,9 +121,7 @@ const Home = () => {
                   ))
                 )
               ) : (
-                // Se a agenda estiver 100% vazia (Sem nenhum contato mesmo)
                 <S.EmptyState>
-                  {/* Insira seu ícone de usuários aqui se tiver, ex: <Users size={48} /> */}
                   <p>
                     <strong>Nenhum contato ainda</strong>
                   </p>
@@ -138,13 +131,10 @@ const Home = () => {
                 </S.EmptyState>
               )}
             </S.List>
-
-            {/* O DO RODAPÉ FOI APAGADO DAQUI DEFINITIVAMENTE */}
           </S.Content>
         </S.Main>
       </S.PageBox>
 
-      {/* MODAL 1: Formulário */}
       {isFormOpen && (
         <Modal
           open={isFormOpen}
@@ -165,7 +155,6 @@ const Home = () => {
         </Modal>
       )}
 
-      {/* MODAL 2: Confirmação */}
       {isConfirmOpen && contactToDelete && (
         <Modal
           open={isConfirmOpen}
