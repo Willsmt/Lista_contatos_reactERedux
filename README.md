@@ -1,46 +1,86 @@
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# 📞 ContactBook App
 
-## Available Scripts
+Uma agenda de contatos moderna, minimalista e responsiva desenvolvida em **React**, **TypeScript** e **Redux Toolkit**. O projeto foi estruturado com foco em componentização limpa, gerenciamento de estado global e uma interface de usuário estilo *widget* centralizado.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 🚀 Funcionalidades
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- **CRUD Completo:** Adição, listagem, edição e exclusão de contatos.
+- **Filtro de Busca Inteligente:** Filtragem em tempo real por nome, e-mail ou telefone direto na barra de pesquisa.
+- **Contador Dinâmico:** Feedback instantâneo do total de contatos salvos e filtrados na agenda.
+- **Fluxo de Segurança:** Modal de confirmação antes de deletar qualquer contato para evitar exclusões acidentais.
+- **Scroll Interno:** Área útil de contatos com rolagem independente, mantendo o cabeçalho e as ações sempre fixos na tela.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+---
 
-### `npm test`
+## 🛠️ Tecnologias Utilizadas
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **React** (v18+)
+- **TypeScript** (Tipagem estática e segurança no código)
+- **Redux Toolkit** (Gerenciamento de estado global para os contatos)
+- **Styled Components** (Estilização baseada em componentes e CSS-in-JS)
+- **Phosphor Icons** (Biblioteca de ícones moderna e leve)
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 📂 Estrutura de Pastas Principal
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```text
+src/
+├── components/       # Componentes reutilizáveis (Header, SearchBar, ContactCard, Modal...)
+├── containers/       # Páginas ou containers estruturais (Home)
+├── models/           # Definições de classes e interfaces (Contact)
+├── store/            # Configuração do Redux Toolkit e Reducers (slices)
+├── styles/           # Configurações globais de CSS e temas do Styled Components
+├── App.tsx           # Componente raiz
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-### `npm run eject`
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🎨 Paleta de Cores & Identidade Visual
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+O design utiliza um tema personalizado injetado via `ThemeProvider`:
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+* **Ink (`#0f0e13`):** Preto profundo para cabeçalhos e tipografias fortes.
+* **Paper (`#f5f3ee`):** Creme suave de fundo para uma estética leve e sofisticada.
+* **Accent (`#c8502a`):** Laranja terracota para ações primárias (Novo contato, Excluir).
+* **Accent2 (`#4a7c6f`):** Verde escuro sutil para ações secundárias (Editar).
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🔧 Como Executar o Projeto
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+1. Clone o repositório:
+```bash
+git clone [https://github.com/SEU_USUARIO/NOME_DO_REPOSITORIO.git](https://github.com/SEU_USUARIO/NOME_DO_REPOSITORIO.git)
+
+```
+
+
+2. Entre na pasta do projeto:
+```bash
+cd NOME_DO_REPOSITORIO
+
+```
+
+
+3. Instale as dependências:
+```bash
+npm install
+
+```
+
+
+4. Inicie o servidor de desenvolvimento:
+```bash
+npm start
+
+```
+
+
+5. Abra o navegador no endereço indicado (geralmente `http://localhost:5173`).
+
+
