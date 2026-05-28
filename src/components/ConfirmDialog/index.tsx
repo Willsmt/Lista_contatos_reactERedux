@@ -1,39 +1,85 @@
-import { Icon, icons } from '../../utils/icons'
+import styled from 'styled-components'
 
-import * as S from './styles'
+// O bloco que envolve as informações superiores do diálogo (Substituiu o antigo Container)
+export const Content = styled.div`
+  padding: 24px 28px 16px;
+`
 
-type Props = {
-  name: string
-  onConfirm: () => void
-  onClose: () => void
-}
+export const IconBox = styled.div`
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #fef0ec; /* Fundo avermelhado bem sutil para o alerta */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
 
-const ConfirmDialog = ({ name, onConfirm, onClose }: Props) => {
-  return (
-    <>
-      <S.Content>
-        <S.IconBox>
-          <Icon d={icons.trash} />
-        </S.IconBox>
+  /* Aplica a cor vermelha do ícone herdada do design original */
+  svg {
+    stroke: ${({ theme }) => theme.colors.accent};
+    width: 22px;
+    height: 22px;
+  }
+`
 
-        <S.Title>Remover contato?</S.Title>
+export const Title = styled.h2`
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: ${({ theme }) => theme.colors.ink};
+  margin-bottom: 8px;
+`
 
-        <S.Description>
-          <strong>{name}</strong> será removido permanentemente da sua lista de
-          contatos.
-        </S.Description>
-      </S.Content>
+export const Description = styled.p`
+  color: ${({ theme }) => theme.colors.muted};
+  font-size: 14px;
+  line-height: 1.6;
 
-      <S.Footer>
-        <S.CancelButton onClick={onClose}>Cancelar</S.CancelButton>
+  strong {
+    color: ${({ theme }) => theme.colors.ink};
+    font-weight: 700;
+  }
+`
 
-        <S.RemoveButton onClick={onConfirm}>
-          <Icon d={icons.trash} size={15} stroke="#fff" />
-          Remover
-        </S.RemoveButton>
-      </S.Footer>
-    </>
-  )
-}
+export const Footer = styled.div`
+  padding: 0 28px 24px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+`
 
-export default ConfirmDialog
+export const CancelButton = styled.button`
+  padding: 9px 20px;
+  border-radius: 10px;
+  border: 1.5px solid ${({ theme }) => theme.colors.border};
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  color: ${({ theme }) => theme.colors.muted};
+  transition: all 0.15s ease;
+
+  &:hover {
+    background: ${({ theme }) => theme.colors.cream};
+  }
+`
+
+export const RemoveButton = styled.button`
+  padding: 9px 22px;
+  border-radius: 10px;
+  background: ${({ theme }) => theme.colors.accent}; /* --accent terracota */
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: filter 0.15s ease;
+
+  &:hover {
+    filter: brightness(0.9);
+  }
+`

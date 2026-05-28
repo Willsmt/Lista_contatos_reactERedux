@@ -1,12 +1,12 @@
-// src/components/ContactForm/styles.ts
-
 import styled from 'styled-components'
 
-export const Header = styled.div`
-  padding: 1.5rem 1.75rem 1.25rem;
+type InputProps = {
+  hasError?: boolean
+}
 
+export const Header = styled.header`
+  padding: 24px 28px 16px;
   border-bottom: 1px solid ${({ theme }) => theme.colors.border};
-
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -14,167 +14,134 @@ export const Header = styled.div`
 
 export const Title = styled.h2`
   font-family: 'Syne', sans-serif;
-
   font-weight: 800;
-
-  font-size: 20px;
-
-  letter-spacing: -0.01em;
+  font-size: 18px;
+  color: ${({ theme }) => theme.colors.ink};
 `
 
 export const CloseButton = styled.button`
-  background: transparent;
-
-  border: none;
-
-  cursor: pointer;
-
-  padding: 6px;
-
-  border-radius: 8px;
-
   color: ${({ theme }) => theme.colors.muted};
-
   display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: ${({ theme }) => theme.colors.ink};
+  }
 `
 
 export const FormContainer = styled.div`
-  padding: 1.5rem 1.75rem;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 `
 
 export const Field = styled.div`
-  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 `
 
 export const Label = styled.label`
-  display: block;
-
-  margin-bottom: 6px;
-
-  font-family: 'Syne', sans-serif;
-
-  font-weight: 600;
-
-  font-size: 12px;
-
-  letter-spacing: 0.08em;
-
-  text-transform: uppercase;
-
+  font-size: 13px;
+  font-weight: 500;
   color: ${({ theme }) => theme.colors.muted};
 `
 
 export const InputWrapper = styled.div`
   position: relative;
+  display: flex;
+  align-items: center;
 `
 
-export const IconContainer = styled.span`
+export const IconContainer = styled.div`
   position: absolute;
-
   left: 14px;
-
-  top: 50%;
-
-  transform: translateY(-50%);
-
   color: ${({ theme }) => theme.colors.muted};
-
   display: flex;
-
+  align-items: center;
   pointer-events: none;
 `
 
-type InputProps = {
-  hasError: boolean
-}
-
 export const Input = styled.input<InputProps>`
   width: 100%;
-
-  padding: 10px 14px 10px 40px;
-
+  height: 44px;
+  padding: 0 16px 0 40px; /* Dá o recuo para o ícone não sobrepor o texto */
   border-radius: 10px;
-
-  outline: none;
-
-  font-size: 15px;
-
-  font-family: 'DM Sans', sans-serif;
-
-  background: ${({ theme }) => theme.colors.paper};
-
+  font-size: 14px;
+  background: #ffffff;
   color: ${({ theme }) => theme.colors.ink};
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s ease;
 
+  /* Lógica dinâmica para pintar a borda de vermelho se houver erro */
   border: 1.5px solid
-    ${({ hasError, theme }) => (hasError ? '#e05c3a' : theme.colors.border)};
+    ${({ hasError, theme }) =>
+      hasError ? theme.colors.accent : theme.colors.border};
 
   &:focus {
-    border-color: ${({ theme }) => theme.colors.ink};
+    outline: none;
+    border-color: ${({ hasError, theme }) =>
+      hasError ? theme.colors.accent : theme.colors.accent2};
+    box-shadow: 0 0 0 3px
+      ${({ hasError, theme }) =>
+        hasError ? 'rgba(200, 80, 42, 0.1)' : 'rgba(74, 124, 111, 0.1)'};
+  }
+
+  &::placeholder {
+    color: ${({ theme }) => theme.colors.muted};
+    opacity: 0.6;
   }
 `
 
-export const ErrorMessage = styled.p`
-  margin-top: 4px;
-
-  color: #e05c3a;
-
+export const ErrorMessage = styled.span`
   font-size: 12px;
-
-  font-style: italic;
+  color: ${({ theme }) => theme.colors.accent};
+  font-weight: 500;
+  margin-top: 2px;
 `
 
-export const Footer = styled.div`
-  padding: 0 1.75rem 1.5rem;
-
+export const Footer = styled.footer`
+  padding: 16px 28px 24px;
+  border-top: 1px solid ${({ theme }) => theme.colors.border};
   display: flex;
-
-  justify-content: flex-end;
-
   gap: 10px;
+  justify-content: flex-end;
 `
 
 export const CancelButton = styled.button`
-  padding: 9px 20px;
-
+  padding: 10px 20px;
   border-radius: 10px;
-
   border: 1.5px solid ${({ theme }) => theme.colors.border};
-
-  background: transparent;
-
-  cursor: pointer;
-
   font-family: 'DM Sans', sans-serif;
-
   font-weight: 500;
-
   font-size: 14px;
-
   color: ${({ theme }) => theme.colors.muted};
+  transition: all 0.15s ease;
+
+  &:hover {
+    background: ${({ theme }) => theme.colors.cream};
+  }
 `
 
 export const SaveButton = styled.button`
-  padding: 9px 22px;
-
+  padding: 10px 24px;
   border-radius: 10px;
-
-  border: none;
-
-  background: ${({ theme }) => theme.colors.ink};
-
-  cursor: pointer;
-
-  color: #fff;
-
+  background: ${({ theme }) =>
+    theme.colors.accent2}; /* Verde escuro institucional */
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #ffffff;
+  letter-spacing: 0.02em;
   display: flex;
   align-items: center;
   gap: 6px;
+  transition: filter 0.15s ease;
 
-  font-family: 'Syne', sans-serif;
-
-  font-size: 14px;
-
-  font-weight: 700;
-
-  letter-spacing: 0.02em;
+  &:hover {
+    filter: brightness(0.9);
+  }
 `

@@ -7,6 +7,8 @@ import Header from '../../../components/Header'
 import SearchBar from '../../../components/SearchBar'
 import ContactCard from '../../../components/ContactCard'
 import ContactForm from '../../../components/ContactForm'
+import Modal from '../../../components/Modal'
+import ConfirmDialog from '../../../components/Confirm'
 
 import { RootReducer, AppDispatch } from '../../../store'
 import {
@@ -16,23 +18,22 @@ import {
 } from '../../../store/reducers/contacts'
 import Contact from '../../../models/Contact'
 
-// Mantemos a tipagem alinhada com as propriedades tratadas no ContactForm
 type FormData = Omit<Contact, 'id'> & { id?: number }
 
 const Home = () => {
   const dispatch = useDispatch<AppDispatch>()
-
-  // Puxa a lista mapeada de dentro de 'items'
   const contacts = useSelector((state: RootReducer) => state.contacts.items)
 
   const [search, setSearch] = useState('')
-  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingContact, setEditingContact] = useState<Contact | null>(null)
 
-  // Filtro performático usando useMemo
+  // ESTADOS ADICIONADOS: Para controle do fluxo de exclusão de segurança
+  const [isConfirmOpen, setIsConfirmOpen] = useState(false)
+  const [contactToDelete, setContactToDelete] = useState<Contact | null>(null)
+
   const filteredContacts = useMemo(() => {
     const term = search.toLowerCase()
-
     return contacts.filter((contact) => {
       return (
         contact.name.toLowerCase().includes(term) ||
@@ -42,10 +43,8 @@ const Home = () => {
     })
   }, [contacts, search])
 
-  // Lógica de salvamento limpa e sem gambiarras de tipo
   const handleSave = (data: FormData) => {
     if (editingContact) {
-      // Edição: Mantém o ID original do contato selecionado
       dispatch(
         editContact({
           id: editingContact.id,
@@ -55,7 +54,6 @@ const Home = () => {
         })
       )
     } else {
-      // Criação: Passa os dados limpos, deixando a geração do ID por conta do Reducer
       dispatch(
         addContact({
           name: data.name,
@@ -64,24 +62,34 @@ const Home = () => {
         })
       )
     }
-
-    setIsModalOpen(false)
+    setIsFormOpen(false)
     setEditingContact(null)
   }
 
   const handleEdit = (contact: Contact) => {
     setEditingContact(contact)
-    setIsModalOpen(true)
+    setIsFormOpen(true)
   }
 
-  const handleDelete = (id: number) => {
-    dispatch(removeContact(id))
+  // Intercepta a deleção direta e abre o modal de confirmação primeiro
+  const handleOpenConfirm = (contact: Contact) => {
+    setContactToDelete(contact)
+    setIsConfirmOpen(true)
+  }
+
+  // Executa a remoção real após o "Sim" no modal
+  const handleConfirmDelete = () => {
+    if (contactToDelete) {
+      dispatch(removeContact(contactToDelete.id))
+    }
+    setIsConfirmOpen(false)
+    setContactToDelete(null)
   }
 
   return (
     <S.Container>
       <S.HeaderWrapper>
-        <Header onAdd={() => setIsModalOpen(true)} />
+        <Header onAdd={() => setIsFormOpen(true)} />
       </S.HeaderWrapper>
 
       <S.Main>
@@ -97,7 +105,7 @@ const Home = () => {
                   key={contact.id}
                   contact={contact}
                   onEdit={() => handleEdit(contact)}
-                  onDelete={() => handleDelete(contact.id)}
+                  onDelete={() => handleOpenConfirm(contact)} // Atualizado aqui
                 />
               ))
             ) : (
@@ -111,16 +119,45 @@ const Home = () => {
         </S.Content>
       </S.Main>
 
-      {isModalOpen && (
-        <ContactForm
-          title={editingContact ? 'Editar Contato' : 'Novo Contato'}
-          contact={editingContact}
-          onSave={handleSave}
+      {/* MODAL 1: Formulário de Adição / Edição */}
+      {isFormOpen && (
+        <Modal
+          open={isFormOpen}
           onClose={() => {
-            setIsModalOpen(false)
+            setIsFormOpen(false)
             setEditingContact(null)
           }}
-        />
+        >
+          <ContactForm
+            title={editingContact ? 'Editar Contato' : 'Novo Contato'}
+            contact={editingContact}
+            onSave={handleSave}
+            onClose={() => {
+              setIsFormOpen(false)
+              setEditingContact(null)
+            }}
+          />
+        </Modal>
+      )}
+
+      {/* MODAL 2: Caixa de Diálogo de Confirmação de Deleção */}
+      {isConfirmOpen && contactToDelete && (
+        <Modal
+          open={isConfirmOpen}
+          onClose={() => {
+            setIsConfirmOpen(false)
+            setContactToDelete(null)
+          }}
+        >
+          <ConfirmDialog
+            name={contactToDelete.name}
+            onConfirm={handleConfirmDelete}
+            onClose={() => {
+              setIsConfirmOpen(false)
+              setContactToDelete(null)
+            }}
+          />
+        </Modal>
       )}
     </S.Container>
   )

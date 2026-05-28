@@ -1,13 +1,21 @@
+import Icon from '../Icon'
+import { icons } from '../../utils/icons'
+import * as S from './styles'
+
 type Props = {
   onAdd: () => void
 }
 
 const Header = ({ onAdd }: Props) => {
   return (
-    <header>
-      <h1>Contatos</h1>
-      <button onClick={onAdd}>Novo contato</button>
-    </header>
+    <S.Container>
+      <S.Title>Contatos</S.Title>
+
+      <S.AddButton onClick={onAdd}>
+        <Icon d={icons.plus} size={15} stroke="#fff" />
+        Novo contato
+      </S.AddButton>
+    </S.Container>
   )
 }
 

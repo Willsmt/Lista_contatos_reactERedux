@@ -3,60 +3,69 @@ import styled from 'styled-components'
 export const Container = styled.div`
   min-height: 100vh;
   background-color: ${({ theme }) => theme.colors.paper};
-
   display: flex;
   flex-direction: column;
 `
 
-export const HeaderWrapper = styled.header`
+// Wrapper do cabeçalho superior escuro
+export const HeaderWrapper = styled.div`
+  background-color: ${({ theme }) => theme.colors.ink};
   width: 100%;
-  padding: 24px 32px;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  background-color: ${({ theme }) => theme.colors.white};
-  border-bottom: 1px solid ${({ theme }) => theme.colors.border};
 `
 
 export const Main = styled.main`
   flex: 1;
-
-  display: flex;
-  justify-content: center;
-
-  padding: 32px;
+  width: 100%;
+  max-width: 720px; /* Largura ideal baseada no protótipo */
+  margin: 0 auto;
+  padding: 40px 20px;
 `
 
 export const Content = styled.div`
-  width: 100%;
-  max-width: 720px; /* Alinhado com o maxWidth: 720 do seu HTML original */
-
   display: flex;
   flex-direction: column;
-  gap: 24px;
+`
+
+// Título principal "Lista de Contatos" dentro da Home
+export const PageTitle = styled.h2`
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 36px;
+  color: ${({ theme }) => theme.colors.ink};
+  margin-bottom: 4px;
+`
+
+export const CounterText = styled.p`
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: ${({ theme }) => theme.colors.muted};
+  margin-bottom: 24px;
 `
 
 export const SearchSection = styled.div`
-  width: 100%;
+  margin-bottom: 24px;
 `
 
-export const List = styled.ul`
+export const List = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 11px; /* Próximo ao gap: '0.7rem' do original */
-  padding: 0;
-  margin: 0;
+  gap: 14px; /* Espaçamento idêntico entre os cards */
 `
 
 export const EmptyState = styled.div`
-  padding: 64px 16px; /* Alinhado ao padding: '4rem 1rem' do original */
-
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-
+  padding: 60px 20px;
   color: ${({ theme }) => theme.colors.muted};
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
 
-  border: 1px dashed ${({ theme }) => theme.colors.border};
-  border-radius: 12px;
+  svg {
+    margin-bottom: 16px;
+    opacity: 0.4;
+  }
 `

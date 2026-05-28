@@ -1,93 +1,41 @@
 import styled from 'styled-components'
 
 export const Container = styled.header`
-  background: ${({ theme }) => theme.colors.ink};
-
-  height: 68px;
-
-  position: sticky;
-
-  top: 0;
-
-  z-index: 100;
-
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+  height: 80px;
+  padding: 0 20px;
   display: flex;
-
   align-items: center;
-
   justify-content: space-between;
-
-  padding: 0 clamp(1.25rem, 5vw, 2.5rem);
-
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 `
 
-export const LogoArea = styled.div`
+export const Title = styled.h1`
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  color: #ffffff; /* Texto branco no topo escuro */
   display: flex;
-
   align-items: center;
-
   gap: 10px;
 `
 
-export const IconBox = styled.div`
-  width: 34px;
-
-  height: 34px;
-
-  border-radius: 9px;
-
-  background: ${({ theme }) => theme.colors.accent};
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-`
-
-export const Title = styled.span`
-  font-family: 'Syne', sans-serif;
-
-  font-weight: 800;
-
-  font-size: 18px;
-
-  color: ${({ theme }) => theme.colors.white};
-
-  letter-spacing: -0.01em;
-`
-
 export const AddButton = styled.button`
-  display: flex;
-
-  align-items: center;
-
-  gap: 7px;
-
-  padding: 8px 18px;
-
-  border-radius: 10px;
-
-  border: none;
-
-  background: ${({ theme }) => theme.colors.accent};
-
-  cursor: pointer;
-
-  font-family: 'Syne', sans-serif;
-
+  padding: 10px 20px;
+  border-radius: 8px;
+  background-color: ${({ theme }) =>
+    theme.colors.accent}; /* Laranja terracota */
+  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
-
-  font-size: 13.5px;
-
-  color: ${({ theme }) => theme.colors.white};
-
-  letter-spacing: 0.03em;
-
-  transition: background 0.15s ease;
+  font-size: 14px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.15s ease;
 
   &:hover {
-    background: #b8441f;
+    opacity: 0.9;
   }
 `

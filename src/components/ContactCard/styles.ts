@@ -1,121 +1,102 @@
 import styled from 'styled-components'
 
+// Definimos o tipo para o ActionButton conseguir ler a variante no TypeScript
+type ActionButtonProps = {
+  variant: 'edit' | 'remove'
+}
+
 export const Card = styled.div`
   background: ${({ theme }) => theme.colors.white};
-
   border: 1.5px solid ${({ theme }) => theme.colors.border};
-
   border-radius: 14px;
-
-  padding: 1.125rem 1.25rem;
+  padding: 18px 20px;
 
   display: flex;
-
   align-items: center;
+  gap: 16px;
 
-  gap: 1rem;
-
-  box-shadow: ${({ theme }) => theme.shadows.sm};
-
+  box-shadow: ${({ theme }) =>
+    theme.shadows.sm || '0 2px 12px rgba(15,14,19,0.08)'};
+  transition: all 0.15s ease;
   cursor: default;
 
-  transition: all 0.15s ease;
-
   &:hover {
+    background: #ffffff;
+    box-shadow: ${({ theme }) =>
+      theme.shadows.lg || '0 8px 32px rgba(15,14,19,0.14)'};
     transform: translateY(-2px);
-
-    box-shadow: ${({ theme }) => theme.shadows.lg};
   }
 `
 
 export const Info = styled.div`
   flex: 1;
-
   min-width: 0;
 `
 
 export const Name = styled.p`
   font-family: 'Syne', sans-serif;
-
   font-weight: 700;
-
   font-size: 15.5px;
-
+  color: ${({ theme }) => theme.colors.ink};
   margin-bottom: 5px;
 
   overflow: hidden;
-
   text-overflow: ellipsis;
-
   white-space: nowrap;
 `
 
 export const ContactDetails = styled.div`
   display: flex;
-
   flex-wrap: wrap;
-
-  gap: 0.4rem 1.25rem;
+  gap: 6px 20px;
 `
 
 export const Detail = styled.span`
   display: flex;
-
   align-items: center;
-
   gap: 5px;
-
-  font-size: 13px;
-
   color: ${({ theme }) => theme.colors.muted};
+
+  svg {
+    color: ${({ theme }) => theme.colors.muted};
+    flex-shrink: 0;
+  }
 `
 
 export const DetailText = styled.span`
+  font-size: 13px;
   overflow: hidden;
-
   text-overflow: ellipsis;
-
   white-space: nowrap;
-
   max-width: 180px;
 `
 
 export const Actions = styled.div`
   display: flex;
-
   gap: 6px;
-
   flex-shrink: 0;
 `
 
-type ButtonProps = {
-  variant: 'edit' | 'remove'
-}
-
-export const ActionButton = styled.button<ButtonProps>`
-  width: 34px;
-
-  height: 34px;
-
-  border-radius: 9px;
-
-  border: none;
-
-  cursor: pointer;
-
+// CORREÇÃO: Passamos a usar a estrutura 'ActionButtonProps' aqui!
+export const ActionButton = styled.button<ActionButtonProps>`
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid ${({ theme }) => theme.colors.border};
   display: flex;
-
   align-items: center;
-
   justify-content: center;
+  transition: all 0.15s ease;
 
-  transition: filter 0.15s ease;
+  /* Cores baseadas estritamente na imagem do protótipo */
+  background-color: ${({ variant }) =>
+    variant === 'edit' ? '#f4f7f6' : '#fdf5f2'};
 
-  background: ${({ variant }) => (variant === 'edit' ? '#f0f5f4' : '#fef4f1')};
-
-  color: ${({ variant }) => (variant === 'edit' ? '#4a7c6f' : '#c8502a')};
+  color: ${({ variant, theme }) =>
+    variant === 'edit' ? theme.colors.accent2 : theme.colors.accent};
 
   &:hover {
-    filter: brightness(0.93);
+    background-color: ${({ variant }) =>
+      variant === 'edit' ? '#e9f0ee' : '#fbece7'};
   }
 `
